@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Populate `UnicodeDecodeError` with the input bytes and actual UTF-8 error
+  location for `Parser.parse()` and `Parser.load()`, including the drop-in API.
+
 ## 8.0.0
 
 Upstream improvements have improved number-heavy benchmarks by about 4.2%.
