@@ -4,6 +4,36 @@
 
 #ifndef _PY_SIMDJSON_ERRORS
 #define _PY_SIMDJSON_ERRORS
+    inline simdjson::dom::element document_result(
+        simdjson::simdjson_result<simdjson::dom::element> result,
+        const char *input, size_t size
+    ) {
+        if (result.error() == simdjson::UTF8_ERROR) {
+            // Decode only on a native UTF-8 failure, while its input is alive.
+            // The exception translator preserves the decoder's real context.
+            if (size > static_cast<size_t>(PY_SSIZE_T_MAX)) {
+                PyErr_NoMemory();
+            } else {
+                PyObject *decoded = PyUnicode_DecodeUTF8(
+                    input, static_cast<Py_ssize_t>(size), "strict"
+                );
+                Py_XDECREF(decoded);
+            }
+            // If CPython accepts the input, retain the original native error.
+        }
+        return result.value();
+    }
+
+    inline simdjson::dom::element parse_document(
+        simdjson::dom::parser &parser, simdjson::dom::document &document,
+        const unsigned char *input, size_t size
+    ) {
+        return document_result(
+            parser.parse_into_document_unpadded(document, input, size),
+            reinterpret_cast<const char *>(input), size
+        );
+    }
+
     // Keep the file buffer local: the document owns all parsed values, and
     // the parser need not retain a second, input-sized allocation.
     inline simdjson::dom::element load_document(
@@ -11,9 +41,12 @@
         std::string_view path
     ) {
         auto input = simdjson::padded_string::load(path).value();
-        return parser.parse_into_document(
-            document, input.data(), input.size(), false
-        ).value();
+        return document_result(
+            parser.parse_into_document(
+                document, input.data(), input.size(), false
+            ),
+            input.data(), input.size()
+        );
     }
 
     void simdjson_error_handler();

@@ -613,8 +613,9 @@ cdef class Parser:
         owner.parser_ref = weakref.ref(self)
         # This API handles the input boundary safely without a padded copy.
         # Keep the GIL and source buffer alive throughout the native parse.
-        root = dereference(self.c_parser).parse_into_document_unpadded(
-            owner.document, <const unsigned char*>str_data, str_size
+        root = parse_document(
+            dereference(self.c_parser), owner.document,
+            <const unsigned char*>str_data, str_size
         )
         return element_to_primitive(owner, root, recursive)
 

@@ -19,6 +19,8 @@ cdef extern from "util.h":
     cdef void * flatten_array[T](simd_array src) \
         except +simdjson_error_handler
     cdef void set_active_implementation(Implementation *)
+    cdef simd_element parse_document(simd_parser&, simd_document&, const unsigned char*, size_t) \
+        except +simdjson_error_handler
     cdef simd_element load_document(simd_parser&, simd_document&, string_view) \
         except +simdjson_error_handler
 
