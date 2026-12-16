@@ -1,6 +1,8 @@
 Performance
 ===========
 
+.. currentmodule:: simdjson
+
 pysimdjson is fast, typically tying or beating all other Python JSON libraries
 when simply using :func:`simdjson.loads()` or :func:`simdjson.load()`.
 
@@ -16,7 +18,7 @@ Don't load the entire document
 ------------------------------
 
 pysimdjson supports this in two ways - the use of JSON pointers via
-`at_pointer()`, or proxies for objects and lists.
+:meth:`~Object.at_pointer`, or proxies for objects and lists.
 
 .. code:: python
 
@@ -24,7 +26,7 @@ pysimdjson supports this in two ways - the use of JSON pointers via
     parser = simdjson.Parser()
     doc = parser.parse(b'{"res": [{"name": "first"}, {"name": "second"}]}')
 
-For our sample above, we really just want the second entry in `res`, we
+For our sample above, we really just want the second entry in ``res``, we
 don't care about anything else. We can do this two ways:
 
 .. code:: python
@@ -32,14 +34,14 @@ don't care about anything else. We can do this two ways:
     assert doc['res'][1]['name'] == 'second' # True
     assert doc.at_pointer('/res/1/name') == 'second' # True
 
-Both of these approaches will be much faster than using `load/s()`, since
+Both of these approaches will be much faster than using ``load/s()``, since
 they avoid loading the parts of the document we didn't care about.
 
-Both `Object` and `Array` have a `mini` property that returns their entire
-content as a minified Python `str`. A message router for example would only
-parse the document and retrieve a single property, the destination, and forward
-the payload without ever turning it into a Python object. Here's a (bad)
-example:
+Both :class:`~Object` and :class:`~Array` have a :attr:`~Object.mini` property
+that returns their entire content as a minified Python ``str``. A message
+router for example would only parse the document and retrieve a single
+property, the destination, and forward the payload without ever turning it into
+a Python object. Here's a (bad) example:
 
 .. code:: python
 
@@ -52,7 +54,7 @@ example:
         redis.set(doc['key'], doc.mini)
 
 With this, doc could contain thousands of objects, but the only one loaded
-into a python object was `key`, and we even minified the content as we went.
+into a python object was ``key``, and we even minified the content as we went.
 
 Re-use the parser
 -----------------
