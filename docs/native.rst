@@ -18,7 +18,7 @@ Duplicate object keys
 ---------------------
 
 The native :class:`Object` proxy preserves duplicate keys in the JSON document.
-Key lookup, ``get()``, and JSON pointer lookup return the first matching value.
+Key lookup, ``get()``, and `JSON pointer`_ lookup return the first matching value.
 Iteration through ``keys()``, ``values()``, and ``items()`` includes every field,
 and ``len()`` counts fields, including duplicates.
 
@@ -93,3 +93,5 @@ Constants
    :type: str
 
    The version of the embedded simdjson library.
+
+.. _JSON pointer: https://www.rfc-editor.org/info/rfc6901/
