@@ -15,7 +15,7 @@ least 8x faster than other methods.
 Don't load the entire document
 ------------------------------
 
-pysimdjson supports this in two ways - the use of JSON pointers via
+pysimdjson supports this in two ways - the use of `JSON pointers`_ via
 `at_pointer()`, or proxies for objects and lists.
 
 .. code:: python
@@ -73,4 +73,5 @@ This reuses scratch buffers, but allocates fresh document buffers on each parse.
 Release old results and their descendants before parsing again to reduce peak
 memory.
 
+.. _JSON pointers: https://www.rfc-editor.org/info/rfc6901/
 .. _numpy: https://numpy.org/
