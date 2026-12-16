@@ -700,7 +700,7 @@ cdef class Parser:
     def implementation(self):
         """
         The active parser Implementation as (name, description). Can be
-        any value from :py:attr:`implementations`. The best Implementation
+        any value from :py:meth:`get_implementations`. The best Implementation
         for your current platform will be picked by default.
 
         Can be set to the name of any valid Implementation to globally
